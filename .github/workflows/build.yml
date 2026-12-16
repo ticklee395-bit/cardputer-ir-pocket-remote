@@ -1,0 +1,65 @@
+name: Build Cardputer ADV IR Remote
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'src/**'
+      - 'tools/**'
+      - 'sdcard/**'
+      - 'platformio.ini'
+      - 'partitions_m5launcher_8mb.csv'
+      - '.github/workflows/build.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Download public IR database
+        uses: actions/checkout@v4
+        with:
+          repository: Lucaslhm/Flipper-IRDB
+          path: Flipper-IRDB
+          fetch-depth: 1
+
+      - name: Convert TV and projector remote codes
+        run: python tools/import_flipper_irdb.py Flipper-IRDB --out sdcard/IRRemote/remotes.csv
+
+      - name: Install PlatformIO
+        run: pip install platformio
+
+      - name: Compile Cardputer ADV firmware
+        run: pio run -e cardputer-adv
+
+      - name: Assemble M5Launcher SD package
+        shell: bash
+        run: |
+          mkdir -p release/IRRemote
+          cp .pio/build/cardputer-adv/firmware.bin release/IR-Pocket-Remote-Cardputer-ADV.bin
+          cp sdcard/IRRemote/remotes.csv release/IRRemote/remotes.csv
+          cat > release/INSTALL.txt <<'TXT'
+          IR Pocket Remote for M5Stack Cardputer ADV
+
+          Copy IR-Pocket-Remote-Cardputer-ADV.bin to the SD card root.
+          Copy the IRRemote folder to the SD card root as well.
+          In M5Launcher > SD, select the .bin file and install it to the
+          application partition matching this build's partition table.
+
+          Wiring: external IR TX input to Grove yellow GPIO2; optional
+          demodulating IR receiver output to Grove white GPIO1. Receiver
+          output must be 3.3V-safe. TVs normally do not send IR acknowledgements,
+          so scanner candidates require visual confirmation.
+          TXT
+          (cd release && zip -r ../IR-Pocket-Remote-ADV-release.zip .)
+
+      - name: Upload compiled release package
+        uses: actions/upload-artifact@v4
+        with:
+          name: IR-Pocket-Remote-ADV-release
+          path: IR-Pocket-Remote-ADV-release.zip
