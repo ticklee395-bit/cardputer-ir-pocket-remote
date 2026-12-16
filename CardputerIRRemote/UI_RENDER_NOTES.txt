@@ -1,0 +1,14 @@
+UI render verification
+======================
+The accompanying CardputerIRRemote-UI-from-source-240x135.png is a 240x135
+pixel canvas rendered from the literal coordinates, labels, colors, and drawing
+order in src/main.cpp (drawHeader, drawPowerScanner, drawFooter).
+
+It is a source-derived layout preview, not a photograph or a capture from real
+Cardputer hardware. The font is an 8px monospace approximation of LovyanGFX
+font 1. The source layout uses a 240x135 canvas; text longer than the available
+width may be clipped by the physical display, and actual glyph metrics can vary.
+
+Firmware build status remains SOURCE ONLY. PlatformIO and the ESP32-S3
+compiler are not installed in the execution environment, and package-server
+DNS/network access is unavailable, so no verified .bin can be built here.

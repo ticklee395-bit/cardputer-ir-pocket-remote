@@ -1,0 +1,3 @@
+category;brand;model;function;protocol;address;command;bits
+tv;LG;Brand-wide starter;Power;NEC;0x20;0x10;32
+tv;Samsung;Brand-wide starter;Power;SAMSUNG;0xE0E0;0x40;32
