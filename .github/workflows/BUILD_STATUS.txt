@@ -1,0 +1,10 @@
+IR Pocket Remote for Cardputer ADV
+Build status: SOURCE PACKAGE ONLY — NO VERIFIED FIRMWARE BIN
+
+The project source includes TX on GPIO2, optional receiver input on GPIO1,
+a background IR receive monitor, and a power-code scanner that asks the user
+to visually confirm each candidate. It has not been built or hardware-tested.
+
+This environment has no PlatformIO/ESP32 toolchain installed and outbound
+package downloads are unavailable. A real ESP32-S3 build is required before
+M5Launcher installation. Do not rename a ZIP/source file to .bin.
